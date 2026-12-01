@@ -1,0 +1,301 @@
+{
+  "info": {
+    "target_col": "Audience_Rating",
+    "target_class_col": "Rating_Class",
+    "leakage_columns_dropped": [
+      "Previous_Movie_Rating"
+    ],
+    "identifier_columns_dropped": [
+      "Movie_ID"
+    ],
+    "numeric_cols": [
+      "Watch_Completion",
+      "Daily_Watch_Hours",
+      "Critic_Score",
+      "Popularity_Score",
+      "Runtime_Minutes"
+    ],
+    "categorical_cols": [
+      "Genre",
+      "Star_Cast"
+    ],
+    "bin_edges": [
+      48.0,
+      70.5,
+      78.4,
+      99.5
+    ],
+    "rows_raw": 815,
+    "duplicates_removed": 15,
+    "rows_clean": 800
+  },
+  "feature_columns": [
+    "Genre",
+    "Watch_Completion",
+    "Daily_Watch_Hours",
+    "Critic_Score",
+    "Popularity_Score",
+    "Runtime_Minutes",
+    "Star_Cast"
+  ],
+  "feature_meta": {
+    "Watch_Completion": {
+      "type": "numeric",
+      "min": 30.9,
+      "max": 100.0,
+      "median": 75.2,
+      "is_int": false
+    },
+    "Daily_Watch_Hours": {
+      "type": "numeric",
+      "min": 0.2,
+      "max": 5.9,
+      "median": 2.4,
+      "is_int": false
+    },
+    "Critic_Score": {
+      "type": "numeric",
+      "min": 21.3,
+      "max": 100.0,
+      "median": 65.4,
+      "is_int": false
+    },
+    "Popularity_Score": {
+      "type": "numeric",
+      "min": 15.7,
+      "max": 100.0,
+      "median": 62.3,
+      "is_int": false
+    },
+    "Runtime_Minutes": {
+      "type": "numeric",
+      "min": 70.0,
+      "max": 174.0,
+      "median": 119.0,
+      "is_int": true
+    },
+    "Genre": {
+      "type": "categorical",
+      "categories": [
+        "Action",
+        "Comedy",
+        "Drama",
+        "Romance",
+        "Sci-Fi",
+        "Thriller"
+      ]
+    },
+    "Star_Cast": {
+      "type": "categorical",
+      "categories": [
+        "No",
+        "Yes"
+      ]
+    }
+  },
+  "class_labels": [
+    "Low",
+    "Medium",
+    "High"
+  ],
+  "class_distribution": {
+    "Low": 270,
+    "Medium": 268,
+    "High": 262
+  },
+  "metrics": [
+    {
+      "Model": "KNN",
+      "Train Accuracy": 0.6562,
+      "Test Accuracy": 0.475,
+      "Precision": 0.4643,
+      "Recall": 0.475,
+      "F1 (weighted)": 0.467,
+      "CV Accuracy (mean)": 0.5362,
+      "CV Accuracy (std)": 0.0408
+    },
+    {
+      "Model": "Decision Tree",
+      "Train Accuracy": 1.0,
+      "Test Accuracy": 0.5375,
+      "Precision": 0.54,
+      "Recall": 0.5375,
+      "F1 (weighted)": 0.5386,
+      "CV Accuracy (mean)": 0.4825,
+      "CV Accuracy (std)": 0.0083
+    },
+    {
+      "Model": "Random Forest",
+      "Train Accuracy": 1.0,
+      "Test Accuracy": 0.5062,
+      "Precision": 0.5049,
+      "Recall": 0.5062,
+      "F1 (weighted)": 0.5029,
+      "CV Accuracy (mean)": 0.5825,
+      "CV Accuracy (std)": 0.0505
+    }
+  ],
+  "confusion_matrices": {
+    "KNN": [
+      [
+        32,
+        14,
+        8
+      ],
+      [
+        23,
+        15,
+        16
+      ],
+      [
+        9,
+        14,
+        29
+      ]
+    ],
+    "Decision Tree": [
+      [
+        35,
+        11,
+        8
+      ],
+      [
+        10,
+        25,
+        19
+      ],
+      [
+        7,
+        19,
+        26
+      ]
+    ],
+    "Random Forest": [
+      [
+        34,
+        11,
+        9
+      ],
+      [
+        22,
+        21,
+        11
+      ],
+      [
+        9,
+        17,
+        26
+      ]
+    ]
+  },
+  "cv_scores": {
+    "KNN": [
+      0.5125,
+      0.575,
+      0.59375,
+      0.4875,
+      0.5125
+    ],
+    "Decision Tree": [
+      0.48125,
+      0.49375,
+      0.4875,
+      0.48125,
+      0.46875
+    ],
+    "Random Forest": [
+      0.53125,
+      0.675,
+      0.59375,
+      0.5625,
+      0.55
+    ]
+  },
+  "importance_grouped": [
+    {
+      "column": "Critic_Score",
+      "importance": 0.2479199510194298
+    },
+    {
+      "column": "Watch_Completion",
+      "importance": 0.20842676394325407
+    },
+    {
+      "column": "Popularity_Score",
+      "importance": 0.1649558407471325
+    },
+    {
+      "column": "Runtime_Minutes",
+      "importance": 0.1294271812167395
+    },
+    {
+      "column": "Daily_Watch_Hours",
+      "importance": 0.1243771271699046
+    },
+    {
+      "column": "Genre",
+      "importance": 0.09220906793193072
+    },
+    {
+      "column": "Star_Cast",
+      "importance": 0.03268406797160896
+    }
+  ],
+  "importance_detailed": [
+    {
+      "feature": "Critic_Score",
+      "importance": 0.2479199510194298
+    },
+    {
+      "feature": "Watch_Completion",
+      "importance": 0.20842676394325407
+    },
+    {
+      "feature": "Popularity_Score",
+      "importance": 0.1649558407471325
+    },
+    {
+      "feature": "Runtime_Minutes",
+      "importance": 0.1294271812167395
+    },
+    {
+      "feature": "Daily_Watch_Hours",
+      "importance": 0.1243771271699046
+    },
+    {
+      "feature": "Genre_Drama",
+      "importance": 0.01674993365002044
+    },
+    {
+      "feature": "Star_Cast_No",
+      "importance": 0.016623576691933234
+    },
+    {
+      "feature": "Genre_Comedy",
+      "importance": 0.0166178479240775
+    },
+    {
+      "feature": "Star_Cast_Yes",
+      "importance": 0.01606049127967572
+    },
+    {
+      "feature": "Genre_Action",
+      "importance": 0.01587800796976938
+    },
+    {
+      "feature": "Genre_Sci-Fi",
+      "importance": 0.015590677998843809
+    },
+    {
+      "feature": "Genre_Romance",
+      "importance": 0.014787483286710092
+    },
+    {
+      "feature": "Genre_Thriller",
+      "importance": 0.012585117102509504
+    }
+  ],
+  "best_model": "Decision Tree",
+  "n_train": 640,
+  "n_test": 160
+}

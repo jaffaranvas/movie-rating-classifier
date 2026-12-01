@@ -1,0 +1,4 @@
+Model,Train Accuracy,Test Accuracy,Precision,Recall,F1 (weighted),CV Accuracy (mean),CV Accuracy (std)
+KNN,0.6562,0.475,0.4643,0.475,0.467,0.5362,0.0408
+Decision Tree,1.0,0.5375,0.54,0.5375,0.5386,0.4825,0.0083
+Random Forest,1.0,0.5062,0.5049,0.5062,0.5029,0.5825,0.0505
